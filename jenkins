@@ -1,0 +1,32 @@
+pipeline {
+    agent any
+
+    tools {
+        maven 'Maven 3.8.5'  // or use "maven" without version if configured globally
+    }
+
+    environment {
+        JAVA_HOME = '/usr/lib/jvm/java-17-openjdk-amd64'
+        PATH = "$JAVA_HOME/bin:$PATH"
+    }
+
+    stages {
+        stage('Clone Repository') {
+            steps {
+                git 'https://github.com/mmkmadhav/springboot-helloworld.git'
+            }
+        }
+
+        stage('Build') {
+            steps {
+                sh 'mvn clean package'
+            }
+        }
+
+        stage('Run') {
+            steps {
+                sh 'nohup java -jar target/*.jar &'
+            }
+        }
+    }
+}
